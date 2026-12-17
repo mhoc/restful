@@ -138,7 +138,7 @@ Every API endpoint which list resources and does not paginate will eventually br
 
 Every resource listing endpoint should accept a `limit=N` query parameter. The implementation on the backend should enforce this, with a sensible default and a sensible maximum value.
 
-Beyond that, a more specific pagination schema is left to the implementation, but I generally prefer to keep it simple: `limit=N` and `offset=M`.
+Beyond that, a more specific pagination schema should match what makes sense for your database.
 
 The APIs response should return metadata concerning at minimum the number of items in the total set. My preferred method of doing this is to respond with the array of objects as the entire response, but provide this metadata in the response headers e.g.:
 
